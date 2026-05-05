@@ -1,0 +1,132 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+.main-container {
+  display: flex;
+  height: 100vh;
+  background: url("/background.png") center/cover no-repeat;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 250px;
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(20px);
+  padding: 20px;
+}
+
+.new-chat {
+  width: 100%;
+  padding: 10px;
+  margin: 15px 0;
+  background: #ff5a2e;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+/* MAIN */
+.main {
+  flex: 1;
+  text-align: center;
+  padding: 40px;
+}
+
+/* ORBIT AREA */
+.orbit-area {
+  position: relative;
+  width: 400px;
+  height: 400px;
+  margin: 40px auto;
+}
+
+/* JUDGE */
+.judge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 50px;
+  background: white;
+  border-radius: 50%;
+  padding: 30px;
+  box-shadow: 0 0 20px rgba(255,90,46,0.5);
+}
+
+/* MODELS */
+.model {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  background: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #ff5a2e;
+}
+
+/* ORBIT ANIMATION */
+.orbiting .model {
+  animation: orbit 4s linear infinite;
+}
+
+.model-0 { top: 0; left: 50%; }
+.model-1 { top: 50%; left: 100%; }
+.model-2 { top: 100%; left: 50%; }
+.model-3 { top: 50%; left: 0; }
+
+@keyframes orbit {
+  0% { transform: rotate(0deg) translateX(150px) rotate(0deg); }
+  100% { transform: rotate(360deg) translateX(150px) rotate(-360deg); }
+}
+
+/* GOLDEN RAYS */
+.ray {
+  position: absolute;
+  width: 2px;
+  height: 150px;
+  background: gold;
+  top: 50%;
+  left: 50%;
+  animation: shoot 1s forwards;
+}
+
+@keyframes shoot {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* INPUT */
+.input-box {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+.input-box input {
+  width: 400px;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+}
+
+.input-box button {
+  margin-left: 10px;
+  padding: 12px 20px;
+  background: #ff5a2e;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+/* RESULT */
+.result {
+  margin-top: 20px;
+  font-size: 18px;
+  color: #333;
+}
